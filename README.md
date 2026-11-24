@@ -29,7 +29,7 @@ src/ridesplat/
   backbone.py   finds the pinned 3DGS checkout; seeding
   training.py   RIDE-Splat's training options and the reflection model they configure
   data/         train/held-out split (frames named eval_* are held out); dataset download and
-                scene preparation
+                scene preparation; a compositor for drifting-reflection test data
   models/       the shared signed reflection layer, attenuation, per-frame appearance, and the
                 self-localization weight
   eval/         PSNR, SSIM and LPIPS of held-out renders against reflection-free targets
