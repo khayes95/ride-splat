@@ -32,10 +32,12 @@ src/ridesplat/
                 scene preparation; a compositor for drifting-reflection test data
   models/       the shared signed reflection layer, attenuation, per-frame appearance, and the
                 self-localization weight
-  eval/         PSNR, SSIM and LPIPS of held-out renders against reflection-free targets
+  eval/         PSNR, SSIM and LPIPS of held-out renders against reflection-free targets; a
+                per-scene summary beside the paper's numbers
 train.py        one training pass on top of 3D Gaussian Splatting (needs a CUDA GPU)
 run_ridesplat.py  the full method on one scene: pass 1, self-localization, pass 2, held-out renders
-scripts/        install_3dgs.sh fetches and builds 3DGS at the pinned commit
+scripts/        install_3dgs.sh fetches and builds 3DGS at the pinned commit;
+                reproduce_ridesplat_dataset.sh reruns the RIDE-Splat Dataset results
 tests/          unit tests (pytest; CPU only)
 ```
 
@@ -69,6 +71,13 @@ python run_ridesplat.py -s data/ride-splat-dataset/rs2 -m output/rs2 --gt data/r
 
 This writes pass 1, the self-localization weight, pass 2, the held-out renders and `metrics.json`
 under `-m`. Rerunning the same command resumes after the last finished step.
+
+Reproduce the RIDE-Splat Dataset results (three scenes, about 1.5 to 3 hours each on one A100) and
+print them beside the paper's:
+
+```
+bash scripts/reproduce_ridesplat_dataset.sh
+```
 
 Score a folder of held-out renders against clean targets with the same file names:
 
