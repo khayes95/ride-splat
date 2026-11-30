@@ -33,7 +33,7 @@ src/ridesplat/
   models/       the shared signed reflection layer, attenuation, per-frame appearance, and the
                 self-localization weight
   eval/         PSNR, SSIM and LPIPS of held-out renders against reflection-free targets; a
-                per-scene summary beside the paper's numbers
+                per-scene summary beside the paper's numbers; the drifting-reflection sweep
 train.py        one training pass on top of 3D Gaussian Splatting (needs a CUDA GPU)
 run_ridesplat.py  the full method on one scene: pass 1, self-localization, pass 2, held-out renders
 scripts/        install_3dgs.sh fetches and builds 3DGS at the pinned commit;
@@ -77,6 +77,13 @@ print them beside the paper's:
 
 ```
 bash scripts/reproduce_ridesplat_dataset.sh
+```
+
+Drifting-reflection stress test: from a clean scene, build one scene per drift level (0 to 1.2
+pixels per frame), run RIDE-Splat on each and tabulate held-out scores against drift:
+
+```
+python -m ridesplat.eval.drift_sweep --scene <clean scene> --out output/drift
 ```
 
 Score a folder of held-out renders against clean targets with the same file names:
